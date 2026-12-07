@@ -55,12 +55,12 @@ namespace SkyStream
         }
         public void UpdateContactInfo(int newContactInfo) 
         {
-            
+            contactInfo = newContactInfo;
         }
 
         public void UpdateClearanceLevel(int newClearanceLevel)
         {
-
+            clearanceLevel = newClearanceLevel;
         }
     }
 }
