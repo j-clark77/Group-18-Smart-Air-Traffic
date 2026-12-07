@@ -1,66 +1,106 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿
+using System;
 
-namespace SkyStream 
+namespace SkyStream
 {
-    internal class user 
+    internal class User
     {
-        // private fields
+        // Private fields
         private int userID;
         private string userName;
-        private int contactInfo;
+        private string contactInfo;
         private int clearanceLevel;
 
+        // Public properties
 
-        // public properties
+   
         public int UserID
         {
             get { return userID; }
-            set { userID = value; }
+            set
+            {
+                if (value <= 0)
+                    throw new ArgumentOutOfRangeException(
+                        nameof(value), "User ID must be positive.");
+
+                userID = value;
+            }
         }
+
+      
         public string UserName
         {
             get { return userName; }
-            set { userName = value; }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                    throw new ArgumentException(
+                        "Username cannot be empty.");
+
+                userName = value;
+            }
         }
-        public int ContactInfo
+
+       
+        public string ContactInfo
         {
             get { return contactInfo; }
-            set { contactInfo = value; }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                    throw new ArgumentException(
+                        "Contact information cannot be empty.");
+
+                contactInfo = value;
+            }
         }
+
+      
         public int ClearanceLevel
         {
             get { return clearanceLevel; }
-            set { clearanceLevel = value; }
+            set
+            {
+                if (value <= 0)
+                    throw new ArgumentOutOfRangeException(
+                        nameof(value), "Clearance level must be positive.");
+
+                clearanceLevel = value;
+            }
         }
 
-        // constructor
-        public user(int userID, string userName, int contactInfo, int clearanceLevel)
+        // Constructor
+
+        public User(int userID, string userName,
+                    string contactInfo, int clearanceLevel)
         {
-            this.userID = userID;
-            this.userName = userName;
-            this.contactInfo = contactInfo;
-            this.clearanceLevel = clearanceLevel;
+            UserID = userID;
+            UserName = userName;
+            ContactInfo = contactInfo;
+            ClearanceLevel = clearanceLevel;
         }
 
-        // methods 
-        
+        // Methods
+
+      
         public void DisplayUserInfo()
         {
-            Console.WriteLine($"User ID: {userID}");
-            Console.WriteLine($"User Name: {userName}");
-            Console.WriteLine($"Contact Info: {contactInfo}");
-            Console.WriteLine($"Clearance Level: {clearanceLevel}");
-        }
-        public void UpdateContactInfo(int newContactInfo) 
-        {
-            contactInfo = newContactInfo;
+            Console.WriteLine($"User ID: {UserID}");
+            Console.WriteLine($"User Name: {UserName}");
+            Console.WriteLine($"Contact Info: {ContactInfo}");
+            Console.WriteLine($"Clearance Level: {ClearanceLevel}");
         }
 
+       
+        public void UpdateContactInfo(string newContactInfo)
+        {
+            ContactInfo = newContactInfo;
+        }
+
+       
         public void UpdateClearanceLevel(int newClearanceLevel)
         {
-            clearanceLevel = newClearanceLevel;
+            ClearanceLevel = newClearanceLevel;
         }
     }
 }
