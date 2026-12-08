@@ -4,8 +4,6 @@ namespace SkyStream
 {
     public class RunwayLights
     {
-        public class RunwayLights
-        {
             // Private fields [><><}
             private bool lightsActive;
             private int illuminationLevel;
@@ -61,6 +59,5 @@ namespace SkyStream
                 Console.WriteLine($"Lights Active: {LightsActive}");
                 Console.WriteLine($"Illumination Level: {IlluminationLevel}");
             }
-        }
     }
 }
