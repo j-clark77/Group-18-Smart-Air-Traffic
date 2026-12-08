@@ -6,14 +6,17 @@ namespace SkyStream
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("=== SkyStream Tower OS (Legacy Build 0.1) ===");
+            Console.WriteLine("=== SkyStream Tower OS ===");
+
+            Try
+            {
 
             TowerSecurity security = new TowerSecurity("Controller1", "Flight123");
 
             Console.Write("Enter Controller Profile: ");
-            string profile = Console.ReadLine();
+            string profile = Console.ReadLine() ?? "";
             Console.Write("Enter Access Code: ");
-            string code = Console.ReadLine();
+            string code = Console.ReadLine(); ?? "";
 
             bool isAuthorised = security.AuthoriseTerminal(profile, code);
 
