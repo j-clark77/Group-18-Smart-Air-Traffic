@@ -18,19 +18,22 @@ namespace SkyStream
             Console.Write("Enter Access Code: ");
             string code = Console.ReadLine(); ?? "";
 
-            bool isAuthorised = security.AuthoriseTerminal(profile, code);
-
-            if (isAuthorised)
+            if (!security.AuthoriseTerminal(profile, code))
             {
-                Console.WriteLine("Radar Terminal Unlocked.");
+                Console.WriteLine("Access Denied. Terminal Locked.")
+                    return;
             }
-            else
-            {
+            Console.WriteLine("Radar Terminal Unlocked.");
+                LoadRadarDashboard();
+            }
                 Console.WriteLine("Access Denied. Terminal Locked.");
             }
+            Catch (Exception ex)
+            {
 
-            LoadRadarDashboard();
+            Console.WriteLine($"Fatal error: {ex.Message}");
         }
+    }
 
         static void LoadRadarDashboard()
         {
@@ -42,9 +45,14 @@ namespace SkyStream
                 Console.WriteLine("\n1. Record Flight Altitude");
                 Console.WriteLine("2. View Average Altitude");
                 Console.WriteLine("3. View Airspace Logs");
+                Console.WriteLine("4. Exit");
                 Console.Write("Select Option: ");
 
-                int choice = int.Parse(Console.ReadLine());
+                if (!int.TryParse(Console.ReadLine(), out int choice))
+                {
+                    Console.WriteLine("Please enter a number.");
+                    continue;
+                }
 
                 if (choice == 1)
                 {
