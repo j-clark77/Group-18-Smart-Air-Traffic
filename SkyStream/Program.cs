@@ -54,26 +54,37 @@ namespace SkyStream
                     continue;
                 }
 
-                if (choice == 1)
+                Try
                 {
-                    Console.Write("Enter Altitude (FT): ");
-                    int altitude = int.Parse(Console.ReadLine());
+                    case 1:
+                        Console.Write("Enter Altitude (FT): ");
+                    if (!int.TryParse(Console.ReadLine(), out int altitude))
+                    {
+                        ConsoleWriteLine("Invalid Altitude.");
+                        break;
+                    }
                     sensor.ReadTelemetry(altitude);
-                    logger.LogFlight("Altitude tracked: " + altitude + " FT");
-                }
-                else if (choice == 2)
-                {
-                    Console.WriteLine("Average Altitude: " + sensor.CalculateAverageAltitude() + " FT");
-                }
-                else if (choice == 3)
-                {
+                    logger.LogFlight($"Altitude tracked: {altitude} FT");
+                    break;
+
+                Case 2:
+                    Console.WriteLine($ "Average Altitude tracked: {sensor.CalculateAverageAltitude() FT};
+                    break;
+
+                Case 3:
                     logger.PrintFlightRecord();
-                }
-                else
-                {
+                    break;
+                                      
+               Case 4:
+                    return;
+                
+                default:
                     Console.WriteLine("Invalid terminal choice.");
-                }
-            }
-        }
+                    break;
+         }
+    }
+    catch( Exception ex)            
+    {
+        Console.WriteLine($"Operation failed: {ex.Message}");            
     }
 }
