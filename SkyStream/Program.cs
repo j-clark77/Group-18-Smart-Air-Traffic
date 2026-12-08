@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace SkyStream
 {
@@ -8,32 +8,30 @@ namespace SkyStream
         {
             Console.WriteLine("=== SkyStream Tower OS ===");
 
-            Try
+            try
             {
+                TowerSecurity security = new TowerSecurity("Controller1", "Flight123");
 
-            TowerSecurity security = new TowerSecurity("Controller1", "Flight123");
+                Console.Write("Enter Controller Profile: ");
+                string profile = Console.ReadLine() ?? "";
 
-            Console.Write("Enter Controller Profile: ");
-            string profile = Console.ReadLine() ?? "";
-            Console.Write("Enter Access Code: ");
-            string code = Console.ReadLine(); ?? "";
+                Console.Write("Enter Access Code: ");
+                string code = Console.ReadLine() ?? "";
 
-            if (!security.AuthoriseTerminal(profile, code))
-            {
-                Console.WriteLine("Access Denied. Terminal Locked.")
+                if (!security.AuthoriseTerminal(profile, code))
+                {
+                    Console.WriteLine("Access Denied. Terminal Locked.");
                     return;
-            }
-            Console.WriteLine("Radar Terminal Unlocked.");
+                }
+
+                Console.WriteLine("Radar Terminal Unlocked.");
                 LoadRadarDashboard();
             }
-                Console.WriteLine("Access Denied. Terminal Locked.");
-            }
-            Catch (Exception ex)
+            catch (Exception ex)
             {
-
-            Console.WriteLine($"Fatal error: {ex.Message}");
+                Console.WriteLine($"Fatal error: {ex.Message}");
+            }
         }
-    }
 
         static void LoadRadarDashboard()
         {
@@ -54,37 +52,45 @@ namespace SkyStream
                     continue;
                 }
 
-                Try
+                try
                 {
-                    case 1:
-                        Console.Write("Enter Altitude (FT): ");
-                    if (!int.TryParse(Console.ReadLine(), out int altitude))
+                    switch (choice)
                     {
-                        ConsoleWriteLine("Invalid Altitude.");
-                        break;
+                        case 1:
+                            Console.Write("Enter Altitude (FT): ");
+
+                            if (!int.TryParse(Console.ReadLine(), out int altitude))
+                            {
+                                Console.WriteLine("Invalid Altitude.");
+                                break;
+                            }
+
+                            sensor.ReadTelemetry(altitude);
+                            logger.LogFlight($"Altitude tracked: {altitude} FT");
+                            break;
+
+                        case 2:
+                            Console.WriteLine(
+                                $"Average Altitude tracked: {sensor.CalculateAverageAltitude()} FT");
+                            break;
+
+                        case 3:
+                            logger.PrintFlightRecord();
+                            break;
+
+                        case 4:
+                            return;
+
+                        default:
+                            Console.WriteLine("Invalid terminal choice.");
+                            break;
                     }
-                    sensor.ReadTelemetry(altitude);
-                    logger.LogFlight($"Altitude tracked: {altitude} FT");
-                    break;
-
-                Case 2:
-                    Console.WriteLine($ "Average Altitude tracked: {sensor.CalculateAverageAltitude() FT};
-                    break;
-
-                Case 3:
-                    logger.PrintFlightRecord();
-                    break;
-                                      
-               Case 4:
-                    return;
-                
-                default:
-                    Console.WriteLine("Invalid terminal choice.");
-                    break;
-         }
-    }
-    catch( Exception ex)            
-    {
-        Console.WriteLine($"Operation failed: {ex.Message}");            
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Operation failed: {ex.Message}");
+                }
+            }
+        }
     }
 }
