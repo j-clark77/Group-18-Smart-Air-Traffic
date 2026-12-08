@@ -108,7 +108,7 @@ namespace SkyStream
             Console.WriteLine("=== Security Log ===");
             Console.WriteLine($"Controller Profile: {controllerProfile}");
             Console.WriteLine($"Access Level: {accessLevel}");
-            Console.WriteLine($"Failed Attempts: {failedAttempts}");
+            Console.WriteLine($"Failed Attempts: {FailedAttempts}");
             Console.WriteLine($"Terminal Locked: {terminalLocked}");
         }
     }
